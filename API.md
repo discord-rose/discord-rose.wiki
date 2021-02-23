@@ -10,6 +10,7 @@ Current resources:
 - `api.members`
 - `api.guilds`
 - `api.users`
+- `api.webhooks`
 - `api.misc`
 
 These all have typings so type them out to see what functions there are, for example, here's how to send a message.
