@@ -43,3 +43,5 @@ worker.commands
 ```
 
 Want to continue learning? Check out the [The Basics](./the-basics)
+
+And the simple part to an advanced library is super easy to use with the [CommandHandler](./command-handler)
