@@ -42,4 +42,4 @@ worker.commands
   })
 ```
 
-Want to continue learning? Check out the (the basics)
+Want to continue learning? Check out the [The Basics](./the-basics)
