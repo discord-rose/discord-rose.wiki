@@ -9,6 +9,7 @@ To get started here's a general structure on how you make a bot in discord-rose.
 In discord-rose, we default to clustering, there is no option, at least yet, to remove the master process. Here's an example of some files.
 
 **./master.js**
+```js
 const Master = require('discord-rose/master')
 const path = require('path')
 
@@ -19,6 +20,7 @@ const master = new Master(path.resolve(__dirname, './worker.js'), {
 master.start()
 ```
 **./worker.js**
+```js
 const Worker = require('discord-rose/worker')
 
 const worker = new Worker()
