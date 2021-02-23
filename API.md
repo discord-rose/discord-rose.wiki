@@ -1,0 +1,26 @@
+# Using the API
+
+Everything to do with the API in Discord-Rose is fairly raw, other than some methods like sending messages to take simpler args, there's no further parsing.
+
+Every API interface is added to what we call `resources`, these resources are on the `RestManager` aka `Worker.api` and `Master.rest`
+
+Current resources:
+- `api.channels`
+- `api.messages`
+- `api.members`
+- `api.guilds`
+- `api.users`
+- `api.misc`
+
+These all have typings so type them out to see what functions there are, for example, here's how to send a message.
+```js
+worker.api.messages.send(channel_id, 'Hello world!')
+```
+Or edit a channel
+```js
+worker.api.channels.edit(channel_id, {
+  name: 'poggers-mate'
+})
+```
+
+For the most part, every paramater is raw Discord, so check out the official Discord docs for what paramaters to pass, (there are typings for parameters too).
