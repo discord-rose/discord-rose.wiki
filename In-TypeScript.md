@@ -25,6 +25,16 @@ declare module 'discord-rose/dist/typings/lib' {
 }
 ```
 
+## Separate command files
+```ts
+import { CommandOptions } from './discord-rose/dist/structures/CommandHandler'
+
+export default {
+
+} as CommandOptions // this will add all of the types!
+```
+And these files are yours to load right into the worker.commands
+
 ## Adding ThreadEvents
 
 ```ts
