@@ -42,4 +42,4 @@ declare module 'discord-rose/clustering/ThreadComms' {
   }
 }
 ```
-How to actually implement these events are on [here](./advanced-clustering#creating-custom-events)
+How to actually implement these events are on [here](./using-clusters#creating-custom-events)
