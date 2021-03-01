@@ -139,3 +139,17 @@ worker.commands
     return prefix
   })
 ```
+
+### Custom error handling
+
+The `CommandHandler.error((ctx, error) => void)` method can also take a function for handling errors within commands.
+
+For example
+```js
+worker.commands
+  .error((ctx, error) => {
+    // handle error
+    ctx.reply(`Oops! I got an error: ${error.message}`)
+  })
+```
+The default will just log the error and send back an embed with the error message.
