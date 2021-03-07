@@ -42,7 +42,7 @@ And these files are yours to load right into the worker.commands
 ## Adding ThreadEvents
 
 ```ts
-declare module 'discord-rose/clustering/ThreadComms' {
+declare module 'discord-rose/dist/clustering/ThreadComms' {
   interface ThreadEvents {
     EVENT_NAME: {
       send: SEND_DATA_TYPE
