@@ -33,11 +33,13 @@ Command handler options can be set via the CommandHandler.options(opts) method *
 
 The options are
 
-| Option           | Type                               | Default | Description
-|------------------|------------------------------------|---------|----------
-| `.default`       | [CommandOptions](#command-handler) | none    | Sets the default properties, other than .exec, .command, .aliases, useful for [middlewares](#middlewares)
-| `.bots`          | boolean                            | false   | Whether bots can run commands
-| `.mentionPrefix` | boolean                            | true    | Whether or not to use @Bot as a default additional prefix
+| Option                    | Type                               | Default | Description
+|---------------------------|------------------------------------|---------|----------
+| `.default`                | [CommandOptions](#command-handler) | none    | Sets the default properties, other than .exec, .command, .aliases, useful for [middlewares](#middlewares)
+| `.bots`                   | boolean                            | false   | Whether bots can run commands
+| `.mentionPrefix`          | boolean                            | true    | Whether or not to use @Bot as a default additional prefix
+| `.caseInsensitivePrefix`  | boolean                            | true    | Whether or not the prefix is case insensitive
+| `.caseInsensitiveCommand` | boolean                            | true    | Whether or not the command is case insensitive
 
 For example
 
