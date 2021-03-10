@@ -50,7 +50,48 @@ Restarts a shard by it's ID
 
 ## Custom processes
 
-WIP
+Creating custom processes are pretty simple yet extremely powerful.
+
+To create a custom process, simply do `master.spawnProcess(name: string, fileName: string)`
+
+This will spawn and start the cluster in a similar fashion to normal bot clusters, however they won't be added to the Master's cluster list so they aren't recognized as normal bot clusters.
+
+In said `fileName` you can do whatever you want, it will simply just work. Be careful to make a running process because if the process just closes it'll just restart. You can also access the above `comms`, that will be covered below.
+
+A simple example
+**/master.js**
+```js
+// master code
+
+master.spawnProcess('api', path.resolve(__dirname, './api.js'))
+```
+**/api.js**
+```js
+// whatever your heart desires!
+const app = express()
+
+app.get('/', (req, res) => {
+  res.json({ hello: 'world' })
+})
+
+app.listen(3000) // for example
+```
+However custom processes can get exponentially more powerful because they can have access to the above `comms` methods, by importing `Thread`. Thread is the basis of Worker.comms, (so you don't need to do .comms when invoking it directly). Like so:
+
+**/api.js**
+```js
+// for this example we'll create a guild fetching endpoint
+const { Thread } = require('discord-rose') // the aforementioned thread class
+
+const comms = new Thread()
+
+// express endpoint
+app.get('/:id', async (req, res) => {
+  const guild = await comms.getGuild(req.params.id)
+  res.json(guild)
+})
+```
+And bam, you have direct access to your bots cache from your custom process.
 
 ## Creating custom events
 
