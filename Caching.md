@@ -8,7 +8,7 @@ Discord-Rose comes with caching fully customizable. There is a .cache option in 
   channels: true,
   self: true, // caches own member object, good for permissions
   members: false, // be warned, these two options
-  messages: false
+  users: false
 }
 ```
 If you want to disable cache entirely, you can set `MasterOptions.cache` to `false`
@@ -18,7 +18,7 @@ If you want to disable cache entirely, you can set `MasterOptions.cache` to `fal
 - `.channels` defines Worker.channels which is key'd by Channel ID and value'd by said channel's data
 - `.self` defines Worker.selfMember which is key'd by Guild ID and value'd by the clients subsequent member data in that server
 - `.members` defines Worker.members which is key'd by Guild ID and value'd by a collection, this collection is key'd by user ID and their member's data within the guild
-- `.messages` defines Worker.messages which is key'd by Channel ID and value'd by a collection, this collection is key'd by message ID and said message's data
+- `.users` defines Worker.users which is key'd by User ID and value'd by said user's object
 
 ## Cache Control
 
