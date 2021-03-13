@@ -52,13 +52,14 @@ Restarts a shard by it's ID
 
 Creating custom processes are pretty simple yet extremely powerful.
 
-To create a custom process, simply do `master.spawnProcess(name: string, fileName: string)`
+To create a custom process, simply do `master.spawnProcess(name: string, fileName: string)` (`name` is used for logs)
 
 This will spawn and start the cluster in a similar fashion to normal bot clusters, however they won't be added to the Master's cluster list so they aren't recognized as normal bot clusters.
 
 In said `fileName` you can do whatever you want, it will simply just work. Be careful to make a running process because if the process just closes it'll just restart. You can also access the above `comms`, that will be covered below.
 
 A simple example
+
 **/master.js**
 ```js
 // master code
