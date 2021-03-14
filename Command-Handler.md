@@ -6,7 +6,7 @@ You obviously don't need to use it, but Discord-Rose has a built in command hand
 const worker = new Worker()
 
 worker.commands
-  .setPrefix('!')
+  .prefix('!')
   .add({
     command: 'hello',
     aliases: ['h'] // you can also add aliases!
@@ -25,7 +25,7 @@ worker.commands
 
 *`.command` and .`aliases`[] can also be RegExp statements*
 
-*`.setPrefix()` can also take an array of prefixes*
+*`.prefix()` can also take an array of prefixes*
 
 ## Command Handler Options
 
@@ -132,10 +132,10 @@ There are other functions for embeds, check the typings.
 
 ### Custom Prefix
 
-The `CommandHandler.setPrefix()` method can also take an (optionally async) method to decide prefixes depending on the data in the message. For example a per-guild prefix:
+The `CommandHandler.prefix()` method can also take an (optionally async) method to decide prefixes depending on the data in the message. For example a per-guild prefix:
 ```js
 worker.commands
-  .setPrefix(async message => {
+  .prefix(async message => {
     const prefix = await DB.collection('prefixes').get(message.guild_id)
 
     return prefix
