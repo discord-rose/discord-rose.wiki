@@ -27,7 +27,7 @@ declare module 'discord-rose/dist/typings/lib' {
 
 ## Separate command files
 ```ts
-import { CommandOptions } from './discord-rose/dist/structures/CommandHandler'
+import { CommandOptions } from './discord-rose/dist/typings/lib'
 
 export default {
   command: 'help',
