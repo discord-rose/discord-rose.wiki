@@ -24,6 +24,25 @@ Runs code on every bot cluster, returns an array of responses or errors
 
 Runs code on the master process
 
+### `comms.getStats()`
+
+Returns an array of cluster stats, which are structured like so:
+```ts
+{
+  cluster: {
+    id: string,
+    memory: number, // in bits
+    uptime: number // in ms
+  },
+  shards: {
+    id: number,
+    ping: number,
+    guilds: number,
+    state: ConnectState // 0 = Disconnected, 1 = Connecting, 2 = Connected
+  }[] // array of these for each shard on cluster
+}[] // array of every cluster
+```
+
 ## Utility Functions
 
 ### `comms.sendWebhook(id: Snowflake, token: string, data: Message)`
