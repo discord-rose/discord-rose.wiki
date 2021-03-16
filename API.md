@@ -25,3 +25,16 @@ worker.api.channels.edit(channel_id, {
 ```
 
 For the most part, every paramater is raw Discord, so check out the official Discord docs for what paramaters to pass, (there are typings for parameters too).
+
+## Using the rest outside of clusters
+
+You can also import the `RestManager` which allows you to have access to the `api` without needing to be on a cluster/master process.
+
+```js
+const { RestManager } = require('discord-rose')
+
+const rest = new RestManager(TOKEN)
+
+// all of you rest functions are now here!
+rest.messages.send('channel_id', 'Hello world!')
+```
