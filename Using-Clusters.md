@@ -133,9 +133,9 @@ We can use these to create a guild dump event named `GUILD_DUMP`
 ```js
 const master = new Master(...)
 
-master.handlers.on('GUILD_DUMP', (data) => { // adds for event GUILD_DUMP 
+master.handlers.on('GUILD_DUMP', (cluster, data) => { // adds for event GUILD_DUMP 
   // Data will look like this { id: GUILD_ID }
-  this.tellAll('GUILD_DUMP', { id: data.id }) // sends to all workers
+  master.tellAll('GUILD_DUMP', { id: data.id }) // sends to all workers
 })
 ```
 
@@ -160,7 +160,7 @@ With commands, they expect a response, this is done via the respond(data: return
 ```js
 const thing = 'abc'
 
-master.handlers.on('GET_THING', (data, respond) => {
+master.handlers.on('GET_THING', (cluster, data, respond) => {
   if (data === true) return respond(thing) // responds to the event with this data
   respond({ error: 'Error message' }) // can also throw errors back on the worker
 })
