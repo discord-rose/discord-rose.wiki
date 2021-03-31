@@ -57,3 +57,12 @@ declare module 'discord-rose/dist/clustering/ThreadComms' {
 }
 ```
 How to actually implement these events are on [here](./using-clusters#creating-custom-events)
+
+## Adding extended CommandContext
+
+You can do so via the first /lib setting. But use an extension instead, like so;
+```ts
+declare module 'discord-rose/dist/typings/lib' {
+  interface CommandContext extends NewCommandContext {}
+}
+```
