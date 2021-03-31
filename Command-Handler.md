@@ -155,3 +155,27 @@ worker.commands
   })
 ```
 The default will just log the error and send back an embed with the error message.
+
+### Custom CommandContext
+
+You can set a custom CommandContext by extending the current CommandContext and setting `worker.commands.CommandContext` to the new class, for example;
+```js
+const { CommandContext } = require('discord-rose')
+
+class NewCommandContext extends CommandContext {
+  // Be careful not mess with the constructor as they're set paramaters.
+  foo () {
+    return 'bar'
+  }
+}
+
+worker.commands.CommandContext = NewCommandContext
+
+worker.commands.add({
+  ...,
+  exec: (ctx) => {
+    ctx.foo() // bar
+  }
+})
+```
+[How to change the typings to the new CommandContext](./In-TypeScript#adding-extended-commandcontext)
