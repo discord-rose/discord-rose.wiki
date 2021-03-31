@@ -66,3 +66,4 @@ declare module 'discord-rose/dist/typings/lib' {
   interface CommandContext extends NewCommandContext {}
 }
 ```
+[How to implement](./Command-Handler#custom-commandcontext)
