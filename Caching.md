@@ -20,6 +20,10 @@ If you want to disable cache entirely, you can set `MasterOptions.cache` to `fal
 - `.members` defines Worker.members which is key'd by Guild ID and value'd by a collection, this collection is key'd by user ID and their member's data within the guild
 - `.users` defines Worker.users which is key'd by User ID and value'd by said user's object
 
+#### Channel type control
+
+`cache.channels` can also take an array of channel types, channel types being `'text', 'voice', 'category'`, only these types of channels will be cached. If left to default/true it will cache every channel type including ones not listen.
+
 ## Cache Control
 
 In order to optimize performance, the library offers the ability to only cache properties you really truly need.
