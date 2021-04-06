@@ -19,18 +19,4 @@ These options are all passed directly to your `new Master(file, OPTIONS)`
 
 ## Extra worker functions
 
-### `Worker.setStatus(type: string, name: string, status?: string, url?: string)`
-
-Sets the status easily, for example
-```js
-worker.setStatus('playing', 'Rocket League', 'online')
-```
-*Note: running this at the start of the file is possible, it waits until READY before executing*
-
-### `Worker.guildShard(id: Snowflake)` Returns Shard
-
-Gets the shard in charge of the guild via it's ID
-
-### `Worker.getMembers(id: Snowflake)` Returns a collection of guild members mapped by user ID
-
-Gets every member in the guild via the websocket, needs GUILD_MEMBERS intent.
+You can find methods on the Worker class [here](https://rose.bit.kiwi/classes/worker.html)
