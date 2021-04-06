@@ -4,74 +4,15 @@ As the bot is clustered, there comes some challenges, like managing things that 
 
 Introducing Worker`.comms`, .comms is the entry point for all things cluster communication
 
-## Information Functions
+## Functions
 
-### `comms.getGuild(id: Snowflake)`
-
-Fetches a guild from it's clusters cache
-
-*Example*
-```js
-const guild = await worker.comms.getGuild('399688888739692552')
-console.log(guild.name) // JPBBots
-```
-
-### `comms.broadcastEval(code: string)` *Note: worker = Worker*
-
-Runs code on every bot cluster, returns an array of responses or errors
-
-### `comms.masterEval(code: string)` *Note: master = Master*
-
-Runs code on the master process
-
-### `comms.getStats()`
-
-Returns an array of cluster stats, which are structured like so:
-```ts
-{
-  cluster: {
-    id: string,
-    memory: number, // in bits
-    uptime: number // in ms
-  },
-  shards: {
-    id: number,
-    ping: number,
-    guilds: number,
-    state: ConnectState // 0 = Disconnected, 1 = Connecting, 2 = Connected
-  }[] // array of these for each shard on cluster
-}[] // array of every cluster
-```
-
-## Utility Functions
-
-### `comms.sendWebhook(id: Snowflake, token: string, data: Message)`
-
-Sends a webhook via the master process, immensely useful if you use webhooks a lot, useful to avoid hitting ratelimits and getting in trouble for it.
-
-## Management Functions
-
-### `comms.destroy()`
-
-Destroys entire bot process by killing the master process
-
-### `comms.log(msg: string)`
-
-Logs a message to the MasterOptions.log
-
-### `comms.restartCluster(id: ClusterID)`
-
-Restarts cluster by it's ID
-
-### `comms.restartShard(id: ShardID)`
-
-Restarts a shard by it's ID
+You can find the functions available for Thread [here](https://rose.bit.kiwi/classes/thread.html)
 
 ## Custom processes
 
 Creating custom processes are pretty simple yet extremely powerful.
 
-To create a custom process, simply do `master.spawnProcess(name: string, fileName: string)` (`name` is used for logs)
+To create a custom process, with the [master.spawnProcess()](https://rose.bit.kiwi/classes/master.html#spawnprocess) function.
 
 This will spawn and start the cluster in a similar fashion to normal bot clusters, however they won't be added to the Master's cluster list so they aren't recognized as normal bot clusters.
 
@@ -119,9 +60,9 @@ In this example we will create event that dumps the cache for a guild database e
 
 Some of the important properties / methods we have for creation custom events are:
 
-`worker.comms.sendCommand(event: string, data: data) => Promise<returned>`, `worker.comms.tell(event: string, data: data) => void`
+[comms.sendCommand()](https://rose.bit.kiwi/classes/thread.html#sendcommand), [comms.tell()](https://rose.bit.kiwi/classes/thread.html#tell)
 
-`master.sendToAll(event: string, data: data) => Promise<returned[]>`, `master.tellAll(event: string, data: data) => void[]`
+[master.sendToAll()](https://rose.bit.kiwi/classes/master.html#sendtoall), [master.tellAll()](https://rose.bit.kiwi/classes/master.html#tellall)
 
 `worker.handler => EventEmitter`
 
