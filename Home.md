@@ -2,6 +2,8 @@
 
 Here you'll learn all about the internals and how to use discord-rose
 
+You'll probably want this: [docs](https://rose.bit.kiwi)
+
 # Getting started
 
 To get started here's a general structure on how you make a bot in discord-rose.
@@ -45,3 +47,9 @@ worker.commands
 Want to continue learning? Check out the [The Basics](./the-basics)
 
 And the simple part to an advanced library is super easy to use with the [CommandHandler](./command-handler)
+
+## Installing master branch
+
+It is possible to install the latest commits, warning however, these are not guaranteed to be stable.
+
+You can do via `npm i --save discord-rose/discord-rose#build`
