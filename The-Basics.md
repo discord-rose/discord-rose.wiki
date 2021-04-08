@@ -19,4 +19,4 @@ These options are all passed directly to your `new Master(file, OPTIONS)`
 
 ## Extra worker functions
 
-You can find methods on the Worker class [here](https://rose.bit.kiwi/classes/worker.html)
+You can find methods on the Worker class [here](https://rose.js.org/classes/worker.html)

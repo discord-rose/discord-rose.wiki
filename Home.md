@@ -2,7 +2,7 @@
 
 Here you'll learn all about the internals and how to use discord-rose
 
-You'll probably want this: [docs](https://rose.bit.kiwi)
+You'll probably want this: [docs](https://rose.js.org)
 
 # Getting started
 

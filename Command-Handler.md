@@ -2,7 +2,7 @@
 
 You obviously don't need to use it, but Discord-Rose has a built in command handler as there's a distinct lack of classes with methods. This can be confusing at times, however with commands, a special CommandContext is passed along to your command. Here's how to use the command handler:
 
-Documentation: [CommandHandler](https://rose.bit.kiwi/classes/commandhandler.html), [CommandContext](https://rose.bit.kiwi/classes/commandcontext.html), [CommandOptions](https://rose.bit.kiwi/interfaces/commandoptions.html), [CommandHandlerOptions](https://rose.bit.kiwi/interfaces/commandhandleroptions.html)
+Documentation: [CommandHandler](https://rose.js.org/classes/commandhandler.html), [CommandContext](https://rose.js.org/classes/commandcontext.html), [CommandOptions](https://rose.js.org/interfaces/commandoptions.html), [CommandHandlerOptions](https://rose.js.org/interfaces/commandhandleroptions.html)
 
 ```js
 const worker = new Worker()
@@ -33,7 +33,7 @@ worker.commands
 
 Command handler options can be set via the CommandHandler.options(opts) method *which can be daisy chained*
 
-The options can be found [here](https://rose.bit.kiwi/interfaces/commandhandleroptions.html)
+The options can be found [here](https://rose.js.org/interfaces/commandhandleroptions.html)
 
 For example
 
@@ -94,7 +94,7 @@ Here are some in-house made middlewares made by the same people making this libr
 
 ## Current CommandContext methods/properties:
 
-CommandContext usage can be found [here](https://rose.bit.kiwi/classes/commandcontext.html)
+CommandContext usage can be found [here](https://rose.js.org/classes/commandcontext.html)
 
 ### CommandContext Embeds
 

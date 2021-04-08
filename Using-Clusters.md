@@ -6,13 +6,13 @@ Introducing Worker`.comms`, .comms is the entry point for all things cluster com
 
 ## Functions
 
-You can find the functions available for Thread [here](https://rose.bit.kiwi/classes/thread.html)
+You can find the functions available for Thread [here](https://rose.js.org/classes/thread.html)
 
 ## Custom processes
 
 Creating custom processes are pretty simple yet extremely powerful.
 
-To create a custom process, with the [master.spawnProcess()](https://rose.bit.kiwi/classes/master.html#spawnprocess) function.
+To create a custom process, with the [master.spawnProcess()](https://rose.js.org/classes/master.html#spawnprocess) function.
 
 This will spawn and start the cluster in a similar fashion to normal bot clusters, however they won't be added to the Master's cluster list so they aren't recognized as normal bot clusters.
 
@@ -60,9 +60,9 @@ In this example we will create event that dumps the cache for a guild database e
 
 Some of the important properties / methods we have for creation custom events are:
 
-[comms.sendCommand()](https://rose.bit.kiwi/classes/thread.html#sendcommand), [comms.tell()](https://rose.bit.kiwi/classes/thread.html#tell)
+[comms.sendCommand()](https://rose.js.org/classes/thread.html#sendcommand), [comms.tell()](https://rose.js.org/classes/thread.html#tell)
 
-[master.sendToAll()](https://rose.bit.kiwi/classes/master.html#sendtoall), [master.tellAll()](https://rose.bit.kiwi/classes/master.html#tellall)
+[master.sendToAll()](https://rose.js.org/classes/master.html#sendtoall), [master.tellAll()](https://rose.js.org/classes/master.html#tellall)
 
 `worker.handler => EventEmitter`
 

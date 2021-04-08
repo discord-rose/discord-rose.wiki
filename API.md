@@ -2,16 +2,16 @@
 
 Everything to do with the API in Discord-Rose is fairly raw, other than some methods like sending messages to take simpler args, there's no further parsing.
 
-Every API interface is added to what we call `resources`, these resources are on the [`RestManager`](https://rose.bit.kiwi/classes/restmanager.html) aka `Worker.api` and `Master.rest`
+Every API interface is added to what we call `resources`, these resources are on the [`RestManager`](https://rose.js.org/classes/restmanager.html) aka `Worker.api` and `Master.rest`
 
 Current resources:
-- [`api.channels`](https://rose.bit.kiwi/classes/channelsresource.html)
-- [`api.messages`](https://rose.bit.kiwi/classes/messagesresource.html)
-- [`api.members`](https://rose.bit.kiwi/classes/membersresource.html)
-- [`api.guilds`](https://rose.bit.kiwi/classes/guildsresource.html)
-- [`api.users`](https://rose.bit.kiwi/classes/usersresource.html)
-- [`api.webhooks`](https://rose.bit.kiwi/classes/webhooksresource.html)
-- [`api.misc`](https://rose.bit.kiwi/classes/miscresource.html)
+- [`api.channels`](https://rose.js.org/classes/channelsresource.html)
+- [`api.messages`](https://rose.js.org/classes/messagesresource.html)
+- [`api.members`](https://rose.js.org/classes/membersresource.html)
+- [`api.guilds`](https://rose.js.org/classes/guildsresource.html)
+- [`api.users`](https://rose.js.org/classes/usersresource.html)
+- [`api.webhooks`](https://rose.js.org/classes/webhooksresource.html)
+- [`api.misc`](https://rose.js.org/classes/miscresource.html)
 
 These all have typings so type them out to see what functions there are, for example, here's how to send a message.
 ```js
