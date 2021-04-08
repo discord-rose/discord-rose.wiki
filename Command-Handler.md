@@ -163,7 +163,7 @@ You can also load a full directory and it's subfolders via `CommandHandler.load(
 For example
 **./commands/test.js**
 ```js
-module.exports {
+module.exports = {
   command: 'test',
   exec: (ctx) => {
     ctx.reply('Hello!')
