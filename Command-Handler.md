@@ -155,3 +155,32 @@ worker.commands.add({
 })
 ```
 [How to change the typings to the new CommandContext](./In-TypeScript#adding-extended-commandcontext)
+
+## Loading a directory
+
+You can also load a full directory and it's subfolders via `CommandHandler.load(directory)`
+
+For example
+**./commands/test.js**
+```js
+module.exports {
+  command: 'test',
+  exec: (ctx) => {
+    ctx.reply('Hello!')
+  }
+}
+```
+(This also support `export default` in typescript)
+
+**./worker.js**
+
+```js
+const path = require('path')
+
+const worker = new Worker()
+
+// ... other worker things
+
+worker.commands.load(path.resolve(__dirname, './commands')
+```
+This will load all `.js` files in this folder and any of the folders in that folder (and so forth) through commands.add()
