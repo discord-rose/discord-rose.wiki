@@ -1,24 +1,8 @@
 # Caching
 Discord-Rose comes with caching fully customizable. There is a .cache option in your MasterOptions
 ## Options
-```js
-{ // defaults
-  guilds: true,
-  roles: true,
-  channels: true,
-  self: true, // caches own member object, good for permissions
-  members: false, // be warned, these two options
-  users: false
-}
-```
-If you want to disable cache entirely, you can set `MasterOptions.cache` to `false`
 
-- `.guilds` defines Worker.guilds which is key'd by Guild ID and value'd by said guild's data
-- `.roles` defines Worker.guildRoles which is key'd by Guild ID and value'd by a collection, this collection is key'd by role ID and value'd by said role's data
-- `.channels` defines Worker.channels which is key'd by Channel ID and value'd by said channel's data
-- `.self` defines Worker.selfMember which is key'd by Guild ID and value'd by the clients subsequent member data in that server
-- `.members` defines Worker.members which is key'd by Guild ID and value'd by a collection, this collection is key'd by user ID and their member's data within the guild
-- `.users` defines Worker.users which is key'd by User ID and value'd by said user's object
+You can see what caching options there are and what they add to the worker, [here](https://rose.js.org/interfaces/cacheoptions.html#channels)
 
 #### Channel type control
 
