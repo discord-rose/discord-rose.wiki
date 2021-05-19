@@ -43,13 +43,63 @@ Other changes to existing methods that won't error but will act different
 - .args() can be strings/numbers/booleans/IDs rather than just strings
 - .prefix will always be '/' on slash commands
 
+## Arguments
+
+`ctx.args` have been attempted to be kept exactly the same in order to work well with simple, existing message commands, this means that `args` will be an array of "things", being that of passed along arguments in order of what was set in `interaction`
+
+For example
+```js
+.add({
+  // ...
+  interaction: {
+    name: 'hello',
+    // ...
+    options: [{
+      name: 'world',
+      type: string // $
+    }, {
+      name: 'yes',
+      type: string
+    }]
+  },
+  exec: (ctx) => {
+    ctx.args // read below
+  }
+})
+```
+ctx.args in this case will still be an array, however they won't overlap, for example if you run the command `/hello yes:world`, the args will be `['world']`, which can be super underpowered, we suggest using these for commands that already have these arguments setup without super order in mind,
+
+When running `/hello world:foo yes:bar` the args will be `['foo', 'bar']`
+
+This is only like this to work well with existing commands that only rely on the order being held.
+
+### Using advanced args and groups
+
+Using command groups or having advanced arg placement will be terrible for the way `ctx.args` work, so for slash commands that are super advanced, we suggest using the built in `interaction` object.
+
+You can create special slash only commands by defining a property like `onlyInteractions` and using it in a middleware
+```js
+worker.commands
+  .middleware((ctx) => {
+    if (ctx.command.onlyInteractions && !ctx.isInteraction) return false
+    return true
+  })
+  .add({
+    command: 'HELLO_SLASHCOMMAND', // the name doesn't matter, just make sure it doesn't overlap with existing message commands
+    onlyInteractions: true, // makes this a slash only command because of above middleware
+    interaction: { /* what was above */ },
+    exec: (ctx) => {
+      console.log(ctx.interaction.options.find(x => x.name === 'world')?.value)
+    }
+  })
+```
+This will make it so that when running `/hello world:foo`, it will log 'foo', and `/hello yes:bar` will log `undefined`.
+
+For super heavy custom slash commands, we recommend splitting your Slash Commands from your normal commands, we still allow for easy adding of `interaction` for super simple message commands that could just use an easy port!
+
 ## Custom SlashCommandContext
 
 At the moment even though SlashCommandContext is purely functional, it still has to be replaced via the same method outlined in [how to customize CommandContext](./Command-Handler#custom-commandcontext) except replace `commands.CommandContext` with `commands.SlashCommandContext`, due to a technical limitation we can't combine commands.CommandContext with SlashCommandContext without some really janky code, so instead you can likely just copy and paste but extend by `SlashCommandContext`.
-
-## Caveats
-
-Some caveats with slash commands being integrated directly into the current CommandContext system is it makes it a little weird to work with along side with normal message commands, things like your `interaction` object being a bit less advanced since it's in the end built down into your `args` rather than that values object. More advanced commands will likely require a bit of strange code to work with raw interactions and might make it worth it just to do your own custom implementation of slash commands.
 
 ## Express server routing
 
