@@ -43,6 +43,60 @@ Other changes to existing methods that won't error but will act different
 - .args() can be strings/numbers/booleans/IDs rather than just strings
 - .prefix will always be '/' on slash commands
 
+## Options
+
+As you likely know, you pass options to the slash command interaction object, this doesn't really fit well with ctx.args, however it does work (read [here](#arguments)). However there's a solution! `options`. On every command, including message commands (so you can reliably use without erroring), there's an `options` object, which is a recursively nested object for your slash command options. For example.
+
+If your interaction looks like this
+```js
+{
+  name: 'thing',
+  // ...
+  options: [{
+    name: 'bam'
+    // ...
+  }, {
+    name: 'boom',
+    // ...
+  }]
+}
+```
+You `options` object will look like
+```js
+{
+  bam: 'value',
+  boom: 'value'
+}
+```
+This is extremely useful for anything that takes more than one argument, because slash command options can be ran out of order :eyes:. Which means no matter if a user does `/thing bam:foo boom:bar` or `/thing boom:bar bam:foo` it'll always turn into { bam: 'foo', bam: 'boo' }.
+
+### Sub-commnads
+
+This options argument also works for sub commands and is basically required if using sub command groups. The value in the object will simply just be another nested object. For example
+
+```js
+options: [
+  {
+    name: 'sub',
+    // ... sub command group
+    options: [{
+      name: 'command',
+      // ...
+    }]
+  }
+]
+```
+Will `options` into
+```js
+{
+  sub: {
+    command: 'value'
+  }
+}
+```
+
+Sub command groups will be empty `{}` objects if none of their options are passed, for example `/command sub` will turn into `{ sub: {} }`
+
 ## Arguments
 
 `ctx.args` have been attempted to be kept exactly the same in order to work well with simple, existing message commands, this means that `args` will be an array of "things", being that of passed along arguments in order of what was set in `interaction`
