@@ -45,7 +45,7 @@ Other changes to existing methods that won't error but will act different
 
 ## Custom SlashCommandContext
 
-At the moment even though SlashCommandContext is purely functional, it still has to be replaced via the same method outlined in [how to custom CommandContext](./Command-Handler#custom-commandcontext) except replace `commands.CommandContext` with `commands.SlashCommandContext`, due to a technical limitation we can't combine commands.CommandContext with SlashCommandContext without some really janky code, so instead you can likely just copy and paste but extend by `SlashCommandContext`.
+At the moment even though SlashCommandContext is purely functional, it still has to be replaced via the same method outlined in [how to customize CommandContext](./Command-Handler#custom-commandcontext) except replace `commands.CommandContext` with `commands.SlashCommandContext`, due to a technical limitation we can't combine commands.CommandContext with SlashCommandContext without some really janky code, so instead you can likely just copy and paste but extend by `SlashCommandContext`.
 
 ## Caveats
 
