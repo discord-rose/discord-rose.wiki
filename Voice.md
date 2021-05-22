@@ -23,6 +23,11 @@ const connection = Voice.joinVoiceChannel({
     this.worker.on('VOICE_SERVER_UPDATE', voiceServerUpdate)
     this.worker.on('VOICE_STATE_UPDATE', voiceStateUpdate)
 
+    Voice.entersState(player, Voice.AudioPlayerStatus.Idle, 30e3)
+      .then(() => {
+        connection.destroy()
+      })
+
     return {
       sendPayload: (data) => {
         return this.worker.guildShard(channel.guild_id).ws._send(data)
