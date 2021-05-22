@@ -11,5 +11,4 @@ Whether you're stuck or you want to look at some code for some reason, here's a 
 ## By others
 
 - [Example Rose (ts)](https://github.com/Million900o/example-rose)
-- [Terano (ts)](https://github.com/Million900o/terano-rose)
 - [Discord Rose Watcher](https://github.com/AlexIsOK/discord-rose-watcher)
