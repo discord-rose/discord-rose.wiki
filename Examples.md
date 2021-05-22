@@ -5,8 +5,10 @@ Whether you're stuck or you want to look at some code for some reason, here's a 
 ## By me (JPBBerry)
 
 - [Weather Bot](https://github.com/JPBBots/weather)
-- [Censor Bot Rewrite (ts)](https://github.com/jpbberry/censorbot/tree/rewrite)
+- [Censor Bot (ts)](https://github.com/jpbberry/censorbot/tree/rewrite)
 - [Shiro.gg Example](https://github.com/jpbberry/shiro)
+
+- [Any JPBBots Pinned Bot](https://github.com/JPBBots)
 
 ## By others
 
